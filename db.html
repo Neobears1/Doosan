@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>두산 베어스 팬 소통방 가이드</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        /* 폰트, 기본 설정 */
+        body {
+            font-family: "Pretendard", "Noto Sans KR", sans-serif;
+            margin: 0;
+            padding-top: 80px; /* 고정 헤더와 네비 높이 확보 */
+            background-color: #f0f2f5;
+            color: #111;
+            text-align: center;
+        }
+
+        /* 1. 고정 헤더 (두산 블랙 & 레드) */
+        header {
+            position: fixed; /* 헤더 고정 */
+            top: 0;
+            width: 100%;
+            background-color: #1a1a1a; /* 진한 블랙 */
+            color: white;
+            padding: 15px 0;
+            font-size: 1.2em;
+            font-weight: 800;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+        }
+
+        /* 2. 고정 네비게이션 (모바일 최적화) */
+        nav {
+            position: fixed; /* 네비게이션 고정 */
+            top: 50px; /* 헤더 높이 아래에 위치 */
+            width: 100%;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            background-color: #1a1a1a; /* 블랙 유지 */
+            white-space: nowrap;
+            scrollbar-width: none;
+            z-index: 999;
+        }
+        
+        nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        nav a {
+            color: #f0f0f0; /* 밝은 회색 */
+            padding: 12px 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active-tab {
+            background-color: #2e2e2e; /* 호버 시 진한 배경 */
+            color: white;
+            border-bottom: 3px solid #ba0000; /* 두산 레드 하단 선 */
+        }
+
+        /* 섹션: 컨텐츠 영역 스타일 */
+        section {
+            display: none;
+            padding: 25px 20px;
+            max-width: 650px;
+            width: 90%;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #ba0000; /* 두산 레드 제목 */
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        /* 공지사항 규칙 스타일 */
+        .notice {
+            line-height: 1.6;
+        }
+        
+        .notice strong.red {
+            color: #ba0000; /* 두산 레드 */
+            font-weight: 800;
+        }
+
+        .notice .warn {
+            color: #1a1a1a;
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+            background-color: #ffe0e0; /* 연한 빨강 배경 */
+            border-left: 5px solid #ba0000;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .rule-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .rule-title {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .rule-title .number {
+            color: #ba0000;
+            font-weight: 800;
+            margin-right: 5px;
+        }
+
+        .rule-description {
+            font-size: 0.9em;
+            color: #444;
+            margin-top: 5px;
+            padding-left: 10px;
+        }
+
+        /* 버튼 스타일 */
+        button {
+            background-color: #ba0000; /* 두산 레드 */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 300px;
+            transition: background-color 0.2s, transform 0.1s;
+            text-align: center; /* 버튼 텍스트 중앙 정렬 */
+        }
+
+        button:hover {
+            background-color: #990000; 
+            transform: translateY(-1px);
+        }
+        
+        /* 버튼 그룹 - 기본: 세로 배치 */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 공식 채널 버튼 그룹을 위한 전용 스타일 */
+        .official-button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between; /* 양쪽 정렬 */
+            gap: 10px 4%; /* 버튼 간격 조정 */
+            margin-top: 15px;
+        }
+
+        .official-button-group a {
+            flex-basis: 48%; /* 모바일에서 가로 두 개 배치 */
+            flex-grow: 1; /* 남은 공간 채우기 */
+            margin-top: 0;
+            text-decoration: none;
+        }
+        
+        .official-button-group button {
+            width: 100%; /* 부모(a) 너비 꽉 채우기 */
+            margin: 0;
+        }
+
+        /* 미디어 쿼리 */
+        @media (min-width: 481px) {
+            nav {
+                justify-content: center;
+                overflow-x: hidden;
+            }
+            .button-group {
+                 flex-direction: row;
+                 justify-content: center;
+            }
+            .button-group a {
+                width: 48%; /* 데스크탑에서 버튼 두 개 가로 배치 */
+            }
+            .official-button-group a {
+                flex-basis: 48%; /* 데스크탑에서 가로 두 개 배치 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>🐻 DOOSAN BEARS 팬 소통방 🐻</header>
+
+<nav id="main-nav">
+    <a href="#" onclick="showTab('notice', event, this)" data-tab="notice" class="active-tab">📢 공지 & 규칙</a>
+    <a href="#" onclick="showTab('schedule', event, this)" data-tab="schedule">🗓 경기 일정</a>
+    <a href="#" onclick="showTab('ticket', event, this)" data-tab="ticket">🎫 티켓 예매 & 용품</a>
+    <a href="#" onclick="showTab('official', event, this)" data-tab="official">📰 공식 채널</a>
+</nav>
+
+<section id="notice" class="tab-content active">
+    <h2>⚾️ 공지 & 규칙 ⚾️</h2>
+    <div class="notice">
+        <p class="warn">
+            ⚠️ 공지 미 숙지 시 발생하는 일에 대한 **책임은 본인에게 있습니다** ⚠️
+        </p>
+
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">0.</span> 🐻 음슴체는 오해 소지가 있어 <strong class="red">자제</strong> 바랍니다</p>
+            <p class="rule-description">➡️ 오해 발생 시 책임은 본인에게 있습니다.</p>
+        </div>
+        
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">1.</span> 🐻 채팅방 내에선 서로 <strong class="red">존댓말</strong>을 사용해주시기 바랍니다.</p>
+        </div>
+
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">2.</span> 🐻 닉네임은 <strong class="red">두산 관련한 닉네임</strong>을 사용해주세요!</p>
+        </div>
+
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">3.</span> 🐻 <strong class="red">야구 얘기만</strong> 해주시기 바랍니다. 지나친 사담은 자제합시다</p>
+        </div>
+
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">4.</span> 🐻 선수가 아무리 못해도 <strong class="red">가족 욕 & 인신공격 ❌️</strong></p>
+            <p class="rule-description">➡️ 순수 실력으로만 비판합시다.</p>
+        </div>
+        
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">5.</span> 🐻 타 방, 개인 유튜브, 뉴스픽 <strong class="red">링크 공유 ❌️</strong></p>
+        </div>
+        
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">6.</span> 🐻 <strong class="red">티켓 판매, 양도 ❌️</strong></p>
+        </div>
+        
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">7.</span> 🐻 <strong class="red">정치 얘기 ❌️</strong></p>
+        </div>
+
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">8.</span> 🐻 <strong class="red">방장봇 도배, 어그로 ❌️</strong></p>
+        </div>
+        
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">9.</span> 🐻 <strong class="red">선수 개인팬, 선수맘, 들낙 사절</strong></p>
+        </div>
+        
+        <div class="rule-item">
+            <p class="rule-title"><span class="number">10.</span> 🐻 투표는 <strong class="red">운영진 허락</strong>을 구하고, 시간 설정해서 해주세요!</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="schedule" class="tab-content">
+    <h2>🗓 경기 일정 확인</h2>
+    <p style="text-align: center; color: #444;">두산 베어스 경기 일정 및 행사 정보를 공식 홈페이지에서 확인하세요.</p>
+    <div style="text-align: center;">
+        <a href="https://www.doosanbears.com/" target="_blank">
+            <button>홈페이지 바로가기</button>
+        </a>
+    </div>
+</section>
+
+<section id="ticket" class="tab-content">
+    <h2>🎫 티켓 예매 & 용품 구매</h2>
+    <p style="text-align: center; color: #444;">두산 베어스의 공식 예매처와 유니폼/용품 구매처입니다.</p>
+    
+    <h3>티켓 예매</h3>
+    <div style="text-align: center;">
+        <a href="https://ticket.interpark.com/m-ticket/Sports/GoodsInfo?SportsCode=07001&TeamCode=PB004" target="_blank">
+            <button style="background-color: #673ab7; max-width: 400px; width: 100%;">🎟 인터파크 두산베어스 예매</button>
+        </a>
+    </div>
+
+    <h3 style="margin-top: 30px; text-align: center;">용품 구매</h3>
+    <div class="button-group">
+        <a href="https://www.doosanbearswefan.shop/" target="_blank">
+            <button style="background-color: #1a1a1a;">위팬 (어센틱/모자)</button>
+        </a>
+        <a href="https://nolmdshop.com/category/%EB%91%90%EC%82%B0%EB%B2%A0%EC%96%B4%EC%8A%A4/30/" target="_blank">
+            <button style="background-color: #444444;">베어스 하우스 (레플리카)</button>
+        </a>
+    </div>
+</section>
+
+<section id="official" class="tab-content">
+    <h2>📰 두산 베어스 공식 채널</h2>
+    <p style="text-align: center; color: #444;">공식 채널을 팔로우하고 최신 소식을 빠르게 확인하세요.</p>
+    <div class="official-button-group">
+        
+        <a href="https://www.doosanbears.com/" target="_blank">
+            <button style="background-color: #ba0000;">🌐 공식 홈페이지</button>
+        </a>
+        
+        <a href="https://m.youtube.com/@bearstv1982" target="_blank">
+            <button style="background-color: #ff0000;">📺 Bears TV (유튜브)</button>
+        </a>
+        
+        <a href="https://www.instagram.com/doosanbears.1982?igsh=bDMzMnpteWFwaG90" target="_blank">
+            <button style="background-color: #e4405f;">📸 공식 인스타그램</button>
+        </a>
+        
+        <a href="https://x.com/doosanbears1982" target="_blank">
+            <button style="background-color: #000000;">🐦 공식 X (트위터)</button>
+        </a>
+        
+    </div>
+</section>
+
+<script>
+    // 페이지 로드 시 초기 활성 탭 설정
+    document.addEventListener('DOMContentLoaded', () => {
+        // data-tab 속성을 사용하여 링크를 찾고 활성 탭으로 지정
+        showTab('notice', null, document.querySelector('a[data-tab="notice"]'));
+    });
+
+    // 탭 전환 및 활성 탭 스타일 변경 함수
+    function showTab(tabId, event, clickedLink) {
+        if (event) event.preventDefault();
+        
+        // 1. 모든 콘텐츠 숨기기
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        
+        // 2. 해당 ID 콘텐츠 표시
+        const targetTab = document.getElementById(tabId);
+        if (targetTab) {
+            targetTab.classList.add('active');
+        }
+
+        // 3. 네비게이션 링크 활성 상태 업데이트
+        const navLinks = document.querySelectorAll('#main-nav a');
+        navLinks.forEach(link => link.classList.remove('active-tab'));
+        
+        // 클릭된 링크에 active-tab 클래스 추가
+        if (clickedLink) {
+            clickedLink.classList.add('active-tab');
+        } else {
+            // 초기 로드 시 data-tab을 이용해 링크를 찾아 active-tab 클래스 추가
+            const linkToActivate = document.querySelector(`a[data-tab="${tabId}"]`);
+            if (linkToActivate) linkToActivate.classList.add('active-tab');
+        }
+    }
+    
+    // 네비게이션 링크 클릭 이벤트 리스너 추가
+    document.querySelectorAll('#main-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const tabId = this.getAttribute('data-tab');
+            showTab(tabId, e, this);
+        });
+    });
+</script>
+
+</body>
+</html>
